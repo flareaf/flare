@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "body": "",
+      "expect": "ok",
+      "headers": {
+        "signature": "sig1=:5NvWZoNgTrIHLgc/1wgAQ7xGQHsRx36noKzHW3SoQL54AlDGFbDinvDrZJ7bc/W/B3lvKxk77PNqEhIAG8DyAg==:",
+        "signature-input": "sig1=(\"@method\" \"@target-uri\");created=1767225600;keyid=\"aaaaaaaaaaaaaaaaaaaaaaaaaa@cell.test\";nonce=\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo\";alg=\"ed25519\""
+      },
+      "method": "GET",
+      "name": "get_without_body",
+      "now": 1767225600,
+      "public_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "target_uri": "https://cell.test/v1/devices"
+    },
+    {
+      "body": "eyJoZWxsbyI6ImZsYXJlIn0",
+      "expect": "ok",
+      "headers": {
+        "content-digest": "sha-256=:G9MacRZgNnfgWtmTJI8vmmh0L8FP2uVp7oZoO7A9if8=:",
+        "signature": "sig1=:Po/6NFshPDgLG7MWAUzrtD2JO9ZC3OrZkATu1+cHKIT/hHWyAghUyY/5G+TpnZ+tXtZwOTdRZb9uB+uFo4GiCw==:",
+        "signature-input": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1767225600;keyid=\"aaaaaaaaaaaaaaaaaaaaaaaaaa@cell.test\";nonce=\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo\";alg=\"ed25519\""
+      },
+      "method": "POST",
+      "name": "post_with_body",
+      "now": 1767225660,
+      "public_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "target_uri": "https://cell.test/v1/devices"
+    },
+    {
+      "body": "",
+      "expect": "invalid",
+      "headers": {
+        "signature": "sig1=:6gwS5GW3T7F91y6BncPV7HjMhvbAiVqWz5nUj2LfMKEnxYx6rbAEWZKFS5f/OMgJxplyXjaVovldqC7el6vuDw==:",
+        "signature-input": "sig1=(\"@method\" \"@target-uri\");created=1767225600;keyid=\"aaaaaaaaaaaaaaaaaaaaaaaaaa@cell.test\";nonce=\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo\";alg=\"ed25519\""
+      },
+      "method": "GET",
+      "name": "invalid_signed_by_another_key",
+      "now": 1767225600,
+      "public_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "target_uri": "https://cell.test/v1/devices"
+    },
+    {
+      "body": "",
+      "expect": "stale",
+      "headers": {
+        "signature": "sig1=:5NvWZoNgTrIHLgc/1wgAQ7xGQHsRx36noKzHW3SoQL54AlDGFbDinvDrZJ7bc/W/B3lvKxk77PNqEhIAG8DyAg==:",
+        "signature-input": "sig1=(\"@method\" \"@target-uri\");created=1767225600;keyid=\"aaaaaaaaaaaaaaaaaaaaaaaaaa@cell.test\";nonce=\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo\";alg=\"ed25519\""
+      },
+      "method": "GET",
+      "name": "stale_created",
+      "now": 1767225661,
+      "public_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "target_uri": "https://cell.test/v1/devices"
+    },
+    {
+      "body": "eyJoZWxsbyI6ImZsYXJlIn0",
+      "expect": "ok",
+      "headers": {
+        "content-digest": "sha-256=:G9MacRZgNnfgWtmTJI8vmmh0L8FP2uVp7oZoO7A9if8=:",
+        "signature": "sig1=:HDetkV1Fb6qI85swqhXV6HvsLAisV9c4StmB4QYIkiF4aWSpmImf79uASBm/FaOrEWdfFFNKAwkAJ5/r4xrlCw==:",
+        "signature-input": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1767225600;keyid=\"E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o\";nonce=\"CgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo\";alg=\"ed25519\""
+      },
+      "method": "POST",
+      "name": "registration_keyid_is_the_device_key",
+      "now": 1767225600,
+      "public_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "target_uri": "https://cell.test/v1/devices"
+    }
+  ],
+  "format": "Request signatures (docs/guidelines/keys.md K1): RFC 9421 with Ed25519, in one shape. Signature-Input is sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=<unix seconds>;keyid=\"<id>\";nonce=\"<nonce>\";alg=\"ed25519\", and the list is (\"@method\" \"@target-uri\") when the request has no body. Signature is sig1=:<base64>: and Content-Digest is sha-256=:<base64>:, both in standard base64 with padding. The signed bytes are one line per covered component, such as \"@method\": POST, then \"@signature-params\": followed by everything after sig1= in Signature-Input; the lines are joined by a line feed and none follows the last. created may differ from the verifier's clock by 60 seconds. @target-uri is https://, the host of the cell the request is sent to, then the path and query; a cell refuses a signature that names another host. A device that registers (POST /v1/accounts, POST /v1/devices) has no id yet: it signs with the device key in its credential and keyid is that public key in base64url without padding. In a case, public_key is the key the request is verified under, now is the verifier's clock in unix seconds, and expect is ok or the reason for refusal; public_key and body are base64url without padding. The keys are test keys: Ed25519 seeds of 32 bytes of 0x08 (the device) and 0x09 (another key)."
+}

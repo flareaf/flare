@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "host": "cell.test",
+      "key_package": "a2V5IHBhY2thZ2U",
+      "name": "short",
+      "ref": "LBO-1udGRJk6eBd-dXoJe5FzZhqi0SRCnpZHsQbQAsU@cell.test"
+    },
+    {
+      "host": "cell.test",
+      "key_package": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0-P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn-AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq-wsbKztLW2t7i5uru8vb6_wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t_g4eLj5OXm5-jp6uvs7e7v8PHy8_T19vf4-fr7_P3-_w",
+      "name": "every_byte",
+      "ref": "QK_y6dLYki5Hr9RkjmlnSXFYeF-9Hahw5xECZr-USIA@cell.test"
+    },
+    {
+      "host": "eu1.flare.test",
+      "key_package": "a2V5IHBhY2thZ2U",
+      "name": "another_cell",
+      "ref": "LBO-1udGRJk6eBd-dXoJe5FzZhqi0SRCnpZHsQbQAsU@eu1.flare.test"
+    }
+  ],
+  "format": "Key package references (docs/guidelines/keys.md K3; docs/guidelines/cells.md C1): how a welcome names the key package it was made for. The reference is the SHA-256 of the key package's bytes in base64url without padding, then @ and the host of the cell that holds the package. In a case, key_package is base64url without padding. The bytes are not MLS key packages: a cell never reads one."
+}

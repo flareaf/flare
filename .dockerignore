@@ -1,0 +1,24 @@
+# The mirror image's build context (Dockerfile): an allowlist, never a
+# blocklist. server/Cargo.toml is the workspace root server/vrf inherits its
+# lints from, and Cargo reads that manifest whole, so the targets it names
+# (server/src/lib.rs, main.rs) must exist; the CLI compiles
+# plugins/shared/engagement.md in. LICENSE, NOTICE and scripts/notices.py
+# put the notices into the image.
+# rust-toolchain.toml stays out: the base image is that toolchain, and
+# inside the build the file would make rustup fetch rustfmt and clippy.
+*
+!cli/
+!core/
+!server/Cargo.toml
+!server/Cargo.lock
+!server/src/lib.rs
+!server/src/main.rs
+!server/vrf/
+!third_party/
+!contracts/
+!plugins/shared/engagement.md
+!LICENSE
+!NOTICE
+!scripts/notices.py
+**/target
+**/rust-toolchain.toml

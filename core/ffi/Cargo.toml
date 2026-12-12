@@ -1,0 +1,22 @@
+# Native notification drain (docs/app-push.md; docs/guidelines/envelopes.md E3).
+[package]
+name = "flare-ffi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+flare-core = { path = ".." }
+serde_json = "1"
+tokio = { version = "1.54.1", features = ["rt"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+# core/'s Rust, pinned as server/ and app/src-tauri pin theirs: a newer Rust
+# brings clippy lints that `-D warnings` turns into failures.
+[toolchain]
+channel = "1.91.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

@@ -1,0 +1,3 @@
+disallowed-types = [
+    { path = "flare_server::api::problem::NotBuilt", reason = "only an operation whose standing is proposed answers 501 (server/tests/contract.rs)" },
+]

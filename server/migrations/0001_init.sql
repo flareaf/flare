@@ -1,0 +1,1 @@
+-- 0001: schema marker. Each table arrives with the task that needs it.

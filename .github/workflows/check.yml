@@ -1,0 +1,59 @@
+# Every pull request and every push to main: the Makefile's suites (make
+# check-scripts, check-server, check-core, check-cli). The DCO sign-off is
+# dco.yml's, from the base branch. No secret, read-only token, no deploy.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  RUST_VERSION: 1.91.1
+  CARGO_TERM_COLOR: always
+
+jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make check-scripts
+
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: rust ${{ env.RUST_VERSION }}
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
+      - run: make check-server
+
+  core-cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # The core's tests build and run a real server binary; two jobs keep
+      # the runner's memory in bounds.
+      CARGO_BUILD_JOBS: 2
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: OpenSSL headers (SQLCipher links libcrypto on Linux)
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libssl-dev pkg-config
+      - name: rust ${{ env.RUST_VERSION }}
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
+      - run: make check-core check-cli

@@ -1,0 +1,20 @@
+# Flare Mirror under Docker Compose (docs/mirror/README.md, "Run it in a
+# container"). Link it first with `docker run --rm -it` on the same volume.
+# Set the tag to the release you verified. On a cell other than the default,
+# add "--url", "https://<your cell>" to the command.
+services:
+  mirror:
+    image: ghcr.io/flareaf/flare-mirror:v1.0.0
+    # A removed mirror exits 0 and on-failure leaves it stopped; a crash
+    # exits non-zero and is restarted. Docker does not restart on-failure
+    # containers when its daemon restarts: run `up -d` at boot (README).
+    command: ["--dir", "/var/lib/flare-mirror", "mirror", "run", "--removed-exit", "0"]
+    restart: on-failure
+    stop_grace_period: 30s
+    volumes:
+      - flare-mirror:/var/lib/flare-mirror
+
+volumes:
+  flare-mirror:
+    # The volume `docker run -v flare-mirror:...` created, not a new one.
+    external: true

@@ -1,0 +1,369 @@
+{
+  "about": "Engagement formats (docs/guidelines/envelopes.md E7, E8, E9; docs/guidelines/agents.md A8; docs/guidelines/keys.md K13). One object per format: link, lander, grant, seat and bundle, each with its own format text and its cases. Every case has name and expect; expect is ok (engagement for a link) or the reason a reader refuses it. Bytes are base64url without padding unless a field says hex. keys lists the Ed25519 test keys by role: each is the seed in hex (32 equal bytes) and its public key. The cell reads none of these formats; server/tests/vectors_engagement.rs makes the file (FLARE_WRITE_VECTORS=1) and reads every case back with a reference reader.",
+  "bundle": {
+    "cases": [
+      {
+        "aad": "ZmxhcmUgZW5nYWdlbWVudCBidW5kbGUgdjEAMWs3cW0zeHc5dGJyNGh6ZA",
+        "expect": "ok",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "ok",
+        "nonce": "DQ0NDQ0NDQ0NDQ0N",
+        "plaintext": "{\"lander\":\"AQHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH3IzIDqkYyelpyVlbe0sHdiPVz-MRhc82PRPFshCjLfR_o0lwFFUMODJZpfm18q4ZMKjrGHMg2K0eb98Ll5gWoM\",\"group_info\":\"cGxhY2Vob2xkZXIgZ3JvdXAgaW5mbw\",\"tree\":\"cGxhY2Vob2xkZXIgdHJlZQ\"}",
+        "sealed": "DQ0NDQ0NDQ0NDQ0NGRYip9-lI15tnf-gRcrJe_py5LKbUcwcjxPOXDFeFpJyStrnoHvZgQpip3EuFXotlNEmB6rg7HNvHs_yQW7dyJSYI7v176cJE0bltt3LdSUq69xHSeRB_j-So2VdunkDP8xtoHigfLJYhR1IXb-j-9_L7PIUFezF29of-z-ewNiZehd2gsdKJHBQMM3TG2ZdpGfOfoenDLl5pCbvO0hEPRDyVJyLEtM8vh8zw1XamYqzWuXzzI6c1KKJGOa2WbMqs2NuMU82ZSQ6-tHtqCw5vJM9bJD_knZrXV4Vfj0R_PztM45KHt8Ul2MWlJgr7AgRb9Jbzb2ZucelAXN4EsqWyKiKQg-ppKpURwbxG0MvWXDBe6eDeqZc6DSwop1ZgkC-XTcE_-EyercTcyfO4_vsv0CgBmTMcXQaQ_RrNLQZtooFcZM9nDu1YVXcb2ZQ_J3yJQlN1xckTr9jhGjNxPIna3hlc4boqm0BmffQMr1-_9rDJMRcf9ghb_JCGYqxoUesvj3sYsAW8vaa_HAZQ7wSysIMeU1Id1P6FDDs4nq18p39Cdi7cZwOYsCzD-0z9q_SishKWhSy-v1kLRrGckTJfYl62zrRO4XRzz50z62FtSa_MiSP8h2L3NxK4pvDqCVwBgrniZJ6VXaDiP3sFEj6ji6Jvkl_OIRVgqsVOqqer9Zb0sIUL08KH4J0yhbUoC6SpTqokFJH6ZJisO0zPu7_JDYc7Uc4kCcARvQ5D7jTbNFTgYFeReS2Bu7tIfN7dXcC_kOv3g6Fx9hsZZgCS0sswQx8J9tKqYJnFPx9dC9GZgDGt27WFVe7x9S7OlXk7CWN9JbRwLmJhXqIZY99f_Yhgug6EFHiDZTtbx2Ak86luJBTYxP1-JlLBCGQ4NQOokn8yBL9INo-frl-Wbm56s3aRSCzuwtHK4-7BWBRQX8dGBejulMjqEZR2oY0vMFtcvVweOGwlZR9Vcp85AS5PGhQrdLsQ-421jGUhOmy25VHz43MzrJ5wW704dwUXBzuJpmbVdzmFa6ICI9rh8XEiEYPpFfStvUnCMhQ99OrARlNkNL5T8sL7oSPJ8LVYjCL3gZSF6AcaMWtnw",
+        "selector": "1k7qm3xw9tbr4hzd"
+      },
+      {
+        "expect": "refused",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "another_selector",
+        "sealed": "DQ0NDQ0NDQ0NDQ0NGRYip9-lI15tnf-gRcrJe_py5LKbUcwcjxPOXDFeFpJyStrnoHvZgQpip3EuFXotlNEmB6rg7HNvHs_yQW7dyJSYI7v176cJE0bltt3LdSUq69xHSeRB_j-So2VdunkDP8xtoHigfLJYhR1IXb-j-9_L7PIUFezF29of-z-ewNiZehd2gsdKJHBQMM3TG2ZdpGfOfoenDLl5pCbvO0hEPRDyVJyLEtM8vh8zw1XamYqzWuXzzI6c1KKJGOa2WbMqs2NuMU82ZSQ6-tHtqCw5vJM9bJD_knZrXV4Vfj0R_PztM45KHt8Ul2MWlJgr7AgRb9Jbzb2ZucelAXN4EsqWyKiKQg-ppKpURwbxG0MvWXDBe6eDeqZc6DSwop1ZgkC-XTcE_-EyercTcyfO4_vsv0CgBmTMcXQaQ_RrNLQZtooFcZM9nDu1YVXcb2ZQ_J3yJQlN1xckTr9jhGjNxPIna3hlc4boqm0BmffQMr1-_9rDJMRcf9ghb_JCGYqxoUesvj3sYsAW8vaa_HAZQ7wSysIMeU1Id1P6FDDs4nq18p39Cdi7cZwOYsCzD-0z9q_SishKWhSy-v1kLRrGckTJfYl62zrRO4XRzz50z62FtSa_MiSP8h2L3NxK4pvDqCVwBgrniZJ6VXaDiP3sFEj6ji6Jvkl_OIRVgqsVOqqer9Zb0sIUL08KH4J0yhbUoC6SpTqokFJH6ZJisO0zPu7_JDYc7Uc4kCcARvQ5D7jTbNFTgYFeReS2Bu7tIfN7dXcC_kOv3g6Fx9hsZZgCS0sswQx8J9tKqYJnFPx9dC9GZgDGt27WFVe7x9S7OlXk7CWN9JbRwLmJhXqIZY99f_Yhgug6EFHiDZTtbx2Ak86luJBTYxP1-JlLBCGQ4NQOokn8yBL9INo-frl-Wbm56s3aRSCzuwtHK4-7BWBRQX8dGBejulMjqEZR2oY0vMFtcvVweOGwlZR9Vcp85AS5PGhQrdLsQ-421jGUhOmy25VHz43MzrJ5wW704dwUXBzuJpmbVdzmFa6ICI9rh8XEiEYPpFfStvUnCMhQ99OrARlNkNL5T8sL7oSPJ8LVYjCL3gZSF6AcaMWtnw",
+        "selector": "2k7qm3xw9tbr4hzd"
+      },
+      {
+        "expect": "refused",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "tampered_tag",
+        "sealed": "DQ0NDQ0NDQ0NDQ0NGRYip9-lI15tnf-gRcrJe_py5LKbUcwcjxPOXDFeFpJyStrnoHvZgQpip3EuFXotlNEmB6rg7HNvHs_yQW7dyJSYI7v176cJE0bltt3LdSUq69xHSeRB_j-So2VdunkDP8xtoHigfLJYhR1IXb-j-9_L7PIUFezF29of-z-ewNiZehd2gsdKJHBQMM3TG2ZdpGfOfoenDLl5pCbvO0hEPRDyVJyLEtM8vh8zw1XamYqzWuXzzI6c1KKJGOa2WbMqs2NuMU82ZSQ6-tHtqCw5vJM9bJD_knZrXV4Vfj0R_PztM45KHt8Ul2MWlJgr7AgRb9Jbzb2ZucelAXN4EsqWyKiKQg-ppKpURwbxG0MvWXDBe6eDeqZc6DSwop1ZgkC-XTcE_-EyercTcyfO4_vsv0CgBmTMcXQaQ_RrNLQZtooFcZM9nDu1YVXcb2ZQ_J3yJQlN1xckTr9jhGjNxPIna3hlc4boqm0BmffQMr1-_9rDJMRcf9ghb_JCGYqxoUesvj3sYsAW8vaa_HAZQ7wSysIMeU1Id1P6FDDs4nq18p39Cdi7cZwOYsCzD-0z9q_SishKWhSy-v1kLRrGckTJfYl62zrRO4XRzz50z62FtSa_MiSP8h2L3NxK4pvDqCVwBgrniZJ6VXaDiP3sFEj6ji6Jvkl_OIRVgqsVOqqer9Zb0sIUL08KH4J0yhbUoC6SpTqokFJH6ZJisO0zPu7_JDYc7Uc4kCcARvQ5D7jTbNFTgYFeReS2Bu7tIfN7dXcC_kOv3g6Fx9hsZZgCS0sswQx8J9tKqYJnFPx9dC9GZgDGt27WFVe7x9S7OlXk7CWN9JbRwLmJhXqIZY99f_Yhgug6EFHiDZTtbx2Ak86luJBTYxP1-JlLBCGQ4NQOokn8yBL9INo-frl-Wbm56s3aRSCzuwtHK4-7BWBRQX8dGBejulMjqEZR2oY0vMFtcvVweOGwlZR9Vcp85AS5PGhQrdLsQ-421jGUhOmy25VHz43MzrJ5wW704dwUXBzuJpmbVdzmFa6ICI9rh8XEiEYPpFfStvUnCMhQ99OrARlNkNL5T8sL7oSPJ8LVYjCL3gZSF6AcaMWtng",
+        "selector": "1k7qm3xw9tbr4hzd"
+      },
+      {
+        "expect": "refused",
+        "key": "_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pw",
+        "name": "another_key",
+        "sealed": "DQ0NDQ0NDQ0NDQ0NGRYip9-lI15tnf-gRcrJe_py5LKbUcwcjxPOXDFeFpJyStrnoHvZgQpip3EuFXotlNEmB6rg7HNvHs_yQW7dyJSYI7v176cJE0bltt3LdSUq69xHSeRB_j-So2VdunkDP8xtoHigfLJYhR1IXb-j-9_L7PIUFezF29of-z-ewNiZehd2gsdKJHBQMM3TG2ZdpGfOfoenDLl5pCbvO0hEPRDyVJyLEtM8vh8zw1XamYqzWuXzzI6c1KKJGOa2WbMqs2NuMU82ZSQ6-tHtqCw5vJM9bJD_knZrXV4Vfj0R_PztM45KHt8Ul2MWlJgr7AgRb9Jbzb2ZucelAXN4EsqWyKiKQg-ppKpURwbxG0MvWXDBe6eDeqZc6DSwop1ZgkC-XTcE_-EyercTcyfO4_vsv0CgBmTMcXQaQ_RrNLQZtooFcZM9nDu1YVXcb2ZQ_J3yJQlN1xckTr9jhGjNxPIna3hlc4boqm0BmffQMr1-_9rDJMRcf9ghb_JCGYqxoUesvj3sYsAW8vaa_HAZQ7wSysIMeU1Id1P6FDDs4nq18p39Cdi7cZwOYsCzD-0z9q_SishKWhSy-v1kLRrGckTJfYl62zrRO4XRzz50z62FtSa_MiSP8h2L3NxK4pvDqCVwBgrniZJ6VXaDiP3sFEj6ji6Jvkl_OIRVgqsVOqqer9Zb0sIUL08KH4J0yhbUoC6SpTqokFJH6ZJisO0zPu7_JDYc7Uc4kCcARvQ5D7jTbNFTgYFeReS2Bu7tIfN7dXcC_kOv3g6Fx9hsZZgCS0sswQx8J9tKqYJnFPx9dC9GZgDGt27WFVe7x9S7OlXk7CWN9JbRwLmJhXqIZY99f_Yhgug6EFHiDZTtbx2Ak86luJBTYxP1-JlLBCGQ4NQOokn8yBL9INo-frl-Wbm56s3aRSCzuwtHK4-7BWBRQX8dGBejulMjqEZR2oY0vMFtcvVweOGwlZR9Vcp85AS5PGhQrdLsQ-421jGUhOmy25VHz43MzrJ5wW704dwUXBzuJpmbVdzmFa6ICI9rh8XEiEYPpFfStvUnCMhQ99OrARlNkNL5T8sL7oSPJ8LVYjCL3gZSF6AcaMWtnw",
+        "selector": "1k7qm3xw9tbr4hzd"
+      },
+      {
+        "expect": "refused",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "shorter_than_nonce_and_tag",
+        "sealed": "DQ0NDQ0NDQ0NDQ0NGRYip9-lI15tnf-gRcrJ",
+        "selector": "1k7qm3xw9tbr4hzd"
+      }
+    ],
+    "format": "The bundle (E9): AES-256-GCM under the link's key k, a fresh random 12-byte nonce per seal, additional data \"flare engagement bundle v1\", a zero byte and the selector's ASCII bytes. sealed is nonce || ciphertext || the 16-byte tag, at most 262144 bytes. The plaintext is JSON: lander (the lander's wire), group_info (the MLS GroupInfo message) and tree (the ratchet tree, always inline: an engagement room is the sponsor's devices, one agent and one client, and a room whose sealed bundle would not fit is refused at create); no other field. group_info and tree here are placeholder bytes, not MLS. In a case, key and selector are what the reader opens with; ok cases give nonce, aad and plaintext (text)."
+  },
+  "grant": {
+    "cases": [
+      {
+        "digest": "-lLsiBWZTEUyscYBUOymcGMMsIwt5y2u2wWxZSQDkVk",
+        "expect": "ok",
+        "grant": {
+          "agent_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+          "closes_at": 1768435200,
+          "group": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws",
+          "roles": [
+            "read",
+            "send",
+            "react"
+          ],
+          "sponsor": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+          "v": 1
+        },
+        "name": "ok",
+        "now": 1767225600,
+        "signed": "ZmxhcmUgZW5nYWdlbWVudCBncmFudCB2MQABAOZ7InYiOjEsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsImdyb3VwIjoiQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3cyIsInJvbGVzIjpbInJlYWQiLCJzZW5kIiwicmVhY3QiXSwiY2xvc2VzX2F0IjoxNzY4NDM1MjAwfQ",
+        "wire": "AQDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH27Ggez5vykbswQwM3isdALlys74prbH4uPE5CxSW74ga6nCpnoU719UxIpHCJNjdGKOr7YRLAUKzczk_sjt30M"
+      },
+      {
+        "digest": "-lLsiBWZTEUyscYBUOymcGMMsIwt5y2u2wWxZSQDkVk",
+        "expect": "ok",
+        "grant": {
+          "agent_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+          "closes_at": 1768435200,
+          "group": "CwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws",
+          "roles": [
+            "read",
+            "send",
+            "react"
+          ],
+          "sponsor": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+          "v": 1
+        },
+        "name": "ok_until_its_last_second",
+        "now": 1768435199,
+        "signed": "ZmxhcmUgZW5nYWdlbWVudCBncmFudCB2MQABAOZ7InYiOjEsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsImdyb3VwIjoiQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3cyIsInJvbGVzIjpbInJlYWQiLCJzZW5kIiwicmVhY3QiXSwiY2xvc2VzX2F0IjoxNzY4NDM1MjAwfQ",
+        "wire": "AQDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH27Ggez5vykbswQwM3isdALlys74prbH4uPE5CxSW74ga6nCpnoU719UxIpHCJNjdGKOr7YRLAUKzczk_sjt30M"
+      },
+      {
+        "expect": "expired",
+        "name": "expired",
+        "now": 1768435200,
+        "wire": "AQDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH27Ggez5vykbswQwM3isdALlys74prbH4uPE5CxSW74ga6nCpnoU719UxIpHCJNjdGKOr7YRLAUKzczk_sjt30M"
+      },
+      {
+        "expect": "length",
+        "name": "too_long",
+        "now": 1767225600,
+        "wire": "AQTmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzIiwicm9sZXMiOlsicmVhZCIsInNlbmQiLCJyZWFjdCJdLCJjbG9zZXNfYXQiOjE3Njg0MzUyMDB9b0XVYnsVcJgplRBk3gI8Lv__elGYY8LdRi98T8Yb7IXIu7qfTL77uKl4vovydMcKrW8OMyBgToezWhBZAg5UDg"
+      },
+      {
+        "expect": "format",
+        "name": "version_2",
+        "now": 1767225600,
+        "wire": "AgDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH1J5YSqE_7dnf5fhzfs6Lamxrdg26uTlAbPw4iriWyE3EIFDMqm_fzDo8iTUi5S4LlNi3SSV-MgP8t_Sy_RM1IA"
+      },
+      {
+        "expect": "signature",
+        "name": "signed_under_the_lander_domain",
+        "now": 1767225600,
+        "wire": "AQDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH1j8iu-ddqELR9kltPHBOIAU1xAQ_z75br3jJwl986Fyvvwp2h4ZWQrEpAAhQm_o6hQppyDG1E_tJEf0CjOh9oF"
+      },
+      {
+        "expect": "signature",
+        "name": "signed_by_another_key",
+        "now": 1767225600,
+        "wire": "AQDmeyJ2IjoxLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJncm91cCI6IkN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3NMQ3dzTEN3c0xDd3MiLCJyb2xlcyI6WyJyZWFkIiwic2VuZCIsInJlYWN0Il0sImNsb3Nlc19hdCI6MTc2ODQzNTIwMH1__xT6K3vL5gGcz15qPDTg-XX6QanebyzXKwck1qNNf9h5HNMKZcrw_enZNs8KdDWrIEiE6KBhwXu_h6XLKkYN"
+      }
+    ],
+    "format": "The grant (A8): domain \"flare engagement grant v1\" and a zero byte; at most 1024 bytes. Fields: v (1), agent_key, sponsor, group (the MLS group id), roles (of read, send, react, ask, send_files), closes_at (unix seconds). Every case has now: after the signature, a grant with now >= closes_at is expired. Wire: version 1 (1 byte), the JSON's length as a big-endian u16 (2), the JSON (UTF-8, the fields in the listed order, no whitespace, absent optionals as null), then an Ed25519 signature (64) by the sponsor's identity key over the domain string, its zero byte included, followed by every byte before the signature. A reader refuses in this order: the whole outside 67..=max bytes, or a length that does not match, is length; a version other than 1, JSON that does not parse, v other than 1, or a missing or unknown field is format; a sponsor that is not 32 bytes of an Ed25519 key is key; a signature that does not verify (strict) under sponsor over the domain is signature. In a case, wire is the bytes; an ok case also gives signed (the bytes the signature covers), digest (the SHA-256 of wire) and the JSON."
+  },
+  "keys": {
+    "agent": {
+      "public": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+      "seed_hex": "0808080808080808080808080808080808080808080808080808080808080808"
+    },
+    "other": {
+      "public": "_RckOFqgx1tk-3jNYC-h2ZH96_drE8WO1wLqyDXp9hg",
+      "seed_hex": "0909090909090909090909090909090909090909090909090909090909090909"
+    },
+    "recipient": {
+      "public": "Q6cucUQBdi32a2jCbfvfJoKq7J8kdOykYT5CSg-6_Tw",
+      "seed_hex": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+    },
+    "sponsor": {
+      "public": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+      "seed_hex": "0707070707070707070707070707070707070707070707070707070707070707"
+    }
+  },
+  "lander": {
+    "cases": [
+      {
+        "digest": "A-36e2alOqh_D0M2rG_XOT3RLvtHiFzope0NJGZoex8",
+        "expect": "ok",
+        "lander": {
+          "agent_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+          "agent_label": "Jordan's agent",
+          "ai": {
+            "name": "Claude",
+            "vendor": "Anthropic"
+          },
+          "expires_at": 1767830400,
+          "lifetime_days": 14,
+          "opener": "Hi! Jordan asked me to collect **two things**:\n- your dates\n- your budget",
+          "opener_format": 1,
+          "purpose": "Gather dates and a budget for the quote.",
+          "recipient": null,
+          "sponsor": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+          "sponsor_name": "Jordan",
+          "title": "Kitchen remodel quote",
+          "v": 1
+        },
+        "name": "ok",
+        "signed": "ZmxhcmUgZW5nYWdlbWVudCBsYW5kZXIgdjEAAQHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH0",
+        "wire": "AQHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH3IzIDqkYyelpyVlbe0sHdiPVz-MRhc82PRPFshCjLfR_o0lwFFUMODJZpfm18q4ZMKjrGHMg2K0eb98Ll5gWoM"
+      },
+      {
+        "digest": "cgyqyYzsVCn61zkoGunbgs-LynclmMEw0JSsvzCRXOc",
+        "expect": "ok",
+        "lander": {
+          "agent_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+          "agent_label": "Jordan's agent",
+          "ai": {
+            "name": "Claude",
+            "vendor": "Anthropic"
+          },
+          "expires_at": 1767830400,
+          "lifetime_days": 14,
+          "opener": "Hi! Jordan asked me to collect **two things**:\n- your dates\n- your budget",
+          "opener_format": null,
+          "purpose": "For Sara only.",
+          "recipient": "Q6cucUQBdi32a2jCbfvfJoKq7J8kdOykYT5CSg-6_Tw",
+          "sponsor": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+          "sponsor_name": "Jordan",
+          "title": "Kitchen remodel quote",
+          "v": 1
+        },
+        "name": "ok_for_one_recipient",
+        "signed": "ZmxhcmUgZW5nYWdlbWVudCBsYW5kZXIgdjEAAQHoeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJGb3IgU2FyYSBvbmx5LiIsIm9wZW5lciI6IkhpISBKb3JkYW4gYXNrZWQgbWUgdG8gY29sbGVjdCAqKnR3byB0aGluZ3MqKjpcbi0geW91ciBkYXRlc1xuLSB5b3VyIGJ1ZGdldCIsIm9wZW5lcl9mb3JtYXQiOm51bGwsInJlY2lwaWVudCI6IlE2Y3VjVVFCZGkzMmEyakNiZnZmSm9LcTdKOGtkT3lrWVQ1Q1NnLTZfVHciLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH0",
+        "wire": "AQHoeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJGb3IgU2FyYSBvbmx5LiIsIm9wZW5lciI6IkhpISBKb3JkYW4gYXNrZWQgbWUgdG8gY29sbGVjdCAqKnR3byB0aGluZ3MqKjpcbi0geW91ciBkYXRlc1xuLSB5b3VyIGJ1ZGdldCIsIm9wZW5lcl9mb3JtYXQiOm51bGwsInJlY2lwaWVudCI6IlE2Y3VjVVFCZGkzMmEyakNiZnZmSm9LcTdKOGtkT3lrWVQ1Q1NnLTZfVHciLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH0TKTbJsFbdQCzgMaAv4gDW6p9IkizTUvpBJM2yA60H_V36_237s1MttsjcBfHXcGg5ecw8UGzlX427CPO18lUH"
+      },
+      {
+        "digest": "4tEXfHiVNgB_mv6jgyXg1gfKrKVRyiZWTc46mPV2ea8",
+        "expect": "ok",
+        "lander": {
+          "agent_key": "E5j2LG0aRXxRumpLXz29L2n8qTIWIY3ImX5Ba9F9k8o",
+          "agent_label": "Jordan's agent",
+          "ai": {
+            "name": "Claude",
+            "vendor": "Anthropic"
+          },
+          "expires_at": 1767830400,
+          "lifetime_days": 14,
+          "opener": "Hi! Jordan asked me to collect **two things**:\n- your dates\n- your budget",
+          "opener_format": 1,
+          "purpose": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "recipient": null,
+          "sponsor": "6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw",
+          "sponsor_name": "Jordan",
+          "title": "Kitchen remodel quote",
+          "v": 1
+        },
+        "name": "largest",
+        "signed": "ZmxhcmUgZW5nYWdlbWVudCBsYW5kZXIgdjEAAQ-9eyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsIm9wZW5lciI6IkhpISBKb3JkYW4gYXNrZWQgbWUgdG8gY29sbGVjdCAqKnR3byB0aGluZ3MqKjpcbi0geW91ciBkYXRlc1xuLSB5b3VyIGJ1ZGdldCIsIm9wZW5lcl9mb3JtYXQiOjEsInJlY2lwaWVudCI6bnVsbCwiZXhwaXJlc19hdCI6MTc2NzgzMDQwMCwibGlmZXRpbWVfZGF5cyI6MTR9",
+        "wire": "AQ-9eyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsIm9wZW5lciI6IkhpISBKb3JkYW4gYXNrZWQgbWUgdG8gY29sbGVjdCAqKnR3byB0aGluZ3MqKjpcbi0geW91ciBkYXRlc1xuLSB5b3VyIGJ1ZGdldCIsIm9wZW5lcl9mb3JtYXQiOjEsInJlY2lwaWVudCI6bnVsbCwiZXhwaXJlc19hdCI6MTc2NzgzMDQwMCwibGlmZXRpbWVfZGF5cyI6MTR9RfG1kypjY6BeJ1HlzZhRLzcOBvf2a30lYYwwsdlnJz3iIuYulFbLe8foK7oPMqZMcdCK9px-bVqT94GrD7w4AA"
+      },
+      {
+        "expect": "length",
+        "name": "too_long",
+        "wire": "AQ--eyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJvcGVuZXIiOiJIaSEgSm9yZGFuIGFza2VkIG1lIHRvIGNvbGxlY3QgKip0d28gdGhpbmdzKio6XG4tIHlvdXIgZGF0ZXNcbi0geW91ciBidWRnZXQiLCJvcGVuZXJfZm9ybWF0IjoxLCJyZWNpcGllbnQiOm51bGwsImV4cGlyZXNfYXQiOjE3Njc4MzA0MDAsImxpZmV0aW1lX2RheXMiOjE0fQQyO967XysRCVCFcoGqQ777rHtJpqIKdWhD06H96c9UFeyWeq7cLuCthnL39nHrE7oJNo6Dh3cuwcMbV2ewGg8"
+      },
+      {
+        "expect": "length",
+        "name": "length_does_not_match",
+        "wire": "AQHVeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH3IzIDqkYyelpyVlbe0sHdiPVz-MRhc82PRPFshCjLfR_o0lwFFUMODJZpfm18q4ZMKjrGHMg2K0eb98Ll5gWoM"
+      },
+      {
+        "expect": "format",
+        "name": "version_2",
+        "wire": "AgHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH1rmxJhpTpXNZ0REmHD0QDUdruRwikknl4xg_1uP7QPydmkFoWuxtSBaDG7R9bG68KXUlrcFA-2Q1AVIrtYsnMP"
+      },
+      {
+        "expect": "format",
+        "name": "unknown_field",
+        "wire": "AQHgeyJleHRyYSI6MSwidiI6MSwic3BvbnNvciI6IjZrcHNZLUtjVWdxLTlWQjdFeTdGLVpWSGRxNi12bnVTUWg3cWFSUkcwaXciLCJzcG9uc29yX25hbWUiOiJKb3JkYW4iLCJhZ2VudF9rZXkiOiJFNWoyTEcwYVJYeFJ1bXBMWHoyOUwybjhxVElXSVkzSW1YNUJhOUY5azhvIiwiYWdlbnRfbGFiZWwiOiJKb3JkYW4ncyBhZ2VudCIsImFpIjp7Im5hbWUiOiJDbGF1ZGUiLCJ2ZW5kb3IiOiJBbnRocm9waWMifSwidGl0bGUiOiJLaXRjaGVuIHJlbW9kZWwgcXVvdGUiLCJwdXJwb3NlIjoiR2F0aGVyIGRhdGVzIGFuZCBhIGJ1ZGdldCBmb3IgdGhlIHF1b3RlLiIsIm9wZW5lciI6IkhpISBKb3JkYW4gYXNrZWQgbWUgdG8gY29sbGVjdCAqKnR3byB0aGluZ3MqKjpcbi0geW91ciBkYXRlc1xuLSB5b3VyIGJ1ZGdldCIsIm9wZW5lcl9mb3JtYXQiOjEsInJlY2lwaWVudCI6bnVsbCwiZXhwaXJlc19hdCI6MTc2NzgzMDQwMCwibGlmZXRpbWVfZGF5cyI6MTR94GW2BUBdC05GuTRSqv_qm2ihM93bne8Tpd3NuO6689QTQowDMkqppY3iTLpASnpoTxs22HRXW7DRdHRaXfw7Dg"
+      },
+      {
+        "expect": "signature",
+        "name": "signed_under_the_grant_domain",
+        "wire": "AQHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH0U5X9Mh8bXge8vO9vY4KCd_rAhLuym1orPbL2l14RfTpnAFs8EcFc6GtamCnXe1SG7mE2OPIvUtsmXXRCODxsA"
+      },
+      {
+        "expect": "key",
+        "name": "sponsor_not_a_key",
+        "wire": "AQG1eyJ2IjoxLCJzcG9uc29yIjoiYzNCdmJuTnZjZyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH1cDZBEgEmEWPYb0YDCWdguCQFzQfHFtP7CXmBgs8teHA51D-q3wQXQofjWeEJzoIzQg55DNut-HBV7tMPoUkUP"
+      },
+      {
+        "expect": "signature",
+        "name": "signed_by_another_key",
+        "wire": "AQHWeyJ2IjoxLCJzcG9uc29yIjoiNmtwc1ktS2NVZ3EtOVZCN0V5N0YtWlZIZHE2LXZudVNRaDdxYVJSRzBpdyIsInNwb25zb3JfbmFtZSI6IkpvcmRhbiIsImFnZW50X2tleSI6IkU1ajJMRzBhUlh4UnVtcExYejI5TDJuOHFUSVdJWTNJbVg1QmE5RjlrOG8iLCJhZ2VudF9sYWJlbCI6IkpvcmRhbidzIGFnZW50IiwiYWkiOnsibmFtZSI6IkNsYXVkZSIsInZlbmRvciI6IkFudGhyb3BpYyJ9LCJ0aXRsZSI6IktpdGNoZW4gcmVtb2RlbCBxdW90ZSIsInB1cnBvc2UiOiJHYXRoZXIgZGF0ZXMgYW5kIGEgYnVkZ2V0IGZvciB0aGUgcXVvdGUuIiwib3BlbmVyIjoiSGkhIEpvcmRhbiBhc2tlZCBtZSB0byBjb2xsZWN0ICoqdHdvIHRoaW5ncyoqOlxuLSB5b3VyIGRhdGVzXG4tIHlvdXIgYnVkZ2V0Iiwib3BlbmVyX2Zvcm1hdCI6MSwicmVjaXBpZW50IjpudWxsLCJleHBpcmVzX2F0IjoxNzY3ODMwNDAwLCJsaWZldGltZV9kYXlzIjoxNH2q4kjzETu4SV-9K3zt3VWLByH7TB0lLW9-56dYS5zKrE5T5OkNK0zzhaq0BpSWb1DpxghOkHbP3gcOsvLUelAN"
+      }
+    ],
+    "format": "The lander (E8): domain \"flare engagement lander v1\" and a zero byte; at most 4096 bytes. Fields: v (1), sponsor (identity key), sponsor_name, agent_key (the agent's device key), agent_label, ai {name, vendor}, title, purpose, opener, opener_format (null for plain text, 1 for format v1, text.md T5), recipient (the identity key that alone may join, or null), expires_at (unix seconds, the invite's end), lifetime_days (1 to 30). Names are cleaned per T1 and texts drawn per T3 by the reader; the room's GroupState.engagement.lander_digest is digest. The signer is the sponsor key, the agent the agent key, recipient the recipient key. Wire: version 1 (1 byte), the JSON's length as a big-endian u16 (2), the JSON (UTF-8, the fields in the listed order, no whitespace, absent optionals as null), then an Ed25519 signature (64) by the sponsor's identity key over the domain string, its zero byte included, followed by every byte before the signature. A reader refuses in this order: the whole outside 67..=max bytes, or a length that does not match, is length; a version other than 1, JSON that does not parse, v other than 1, or a missing or unknown field is format; a sponsor that is not 32 bytes of an Ed25519 key is key; a signature that does not verify (strict) under sponsor over the domain is signature. In a case, wire is the bytes; an ok case also gives signed (the bytes the signature covers), digest (the SHA-256 of wire) and the JSON."
+  },
+  "link": {
+    "cases": [
+      {
+        "expect": "engagement",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "app_link",
+        "token": {
+          "host": "eu1.flareaf.com",
+          "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+          "selector": "1k7qm3xw9tbr4hzd"
+        }
+      },
+      {
+        "expect": "engagement",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "link": "flare://e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "desktop_scheme",
+        "token": {
+          "host": "eu1.flareaf.com",
+          "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+          "selector": "1k7qm3xw9tbr4hzd"
+        }
+      },
+      {
+        "expect": "engagement",
+        "key": "-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "link": "https://flareaf.com/e#k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s&t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "name": "key_first",
+        "token": {
+          "host": "eu1.flareaf.com",
+          "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+          "selector": "1k7qm3xw9tbr4hzd"
+        }
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/i#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "wrong_path"
+      },
+      {
+        "expect": "unknown",
+        "link": "http://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "plain_http"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "name": "missing_k"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "missing_t"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s=",
+        "name": "k_padded"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/s",
+        "name": "k_standard_base64"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw&k=-_v7-_v7-_v7-_v7-_v7-w",
+        "name": "k_16_bytes"
+      },
+      {
+        "expect": "unknown",
+        "link": "https://flareaf.com/e#t=1k7qm3xw9tbr4hzd@eu1.flareaf.com/AwMDAwMDAwMDAwMDAwMDAw&k=-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_v7-_s",
+        "name": "secret_16_bytes"
+      }
+    ],
+    "format": "The engagement link (E7): https://<server>/e#t=<selector>@<host>/<secret>&k=<key>, or flare://e#t=…&k=… (the desktop hand-off). The fragment's pairs are split on & and each on its first =, values percent-decoded as in E5, in either order; other keys are ignored. t is the bearer token: the selector, 1 to 64 of A-Z a-z 0-9 _ and -, minted by the cell; the host of the cell that holds the invite; and the secret, 32 random bytes in base64url without padding (43 characters). k is the 32-byte AES-256-GCM bundle key in base64url without padding. A link whose scheme, path, t or k is anything else is unknown. In a case, link is the text; an engagement case also gives token (selector, host, secret) and key, and is exactly what a client builds from server, token and key, t first."
+  },
+  "seat": {
+    "cases": [
+      {
+        "aad": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "expect": "ok",
+        "name": "ok",
+        "seat": "3tUIL5kZKj-iPPIVq4Og3Pr0qIojySqtzemEHioTdag",
+        "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "secret_hash": "Ucth0C-OcYdc4s8JT_o3Lll7KsfpNlpYmwObmzH89UA"
+      },
+      {
+        "aad": "QXdvUkdCOG1MVFE3UWtsUVYxNWxiSE42Z1lpUGxwMmtxN0s1d01mTzFkdw",
+        "expect": "refused",
+        "name": "aad_is_the_secret_text",
+        "seat": "3tUIL5kZKj-iPPIVq4Og3Pr0qIojySqtzemEHioTdag",
+        "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "secret_hash": "Ucth0C-OcYdc4s8JT_o3Lll7KsfpNlpYmwObmzH89UA"
+      },
+      {
+        "aad": "Dg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4",
+        "expect": "refused",
+        "name": "aad_is_another_secret",
+        "seat": "3tUIL5kZKj-iPPIVq4Og3Pr0qIojySqtzemEHioTdag",
+        "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "secret_hash": "Ucth0C-OcYdc4s8JT_o3Lll7KsfpNlpYmwObmzH89UA"
+      },
+      {
+        "aad": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "expect": "refused",
+        "name": "seat_without_the_domain",
+        "seat": "q1-LXLlDU1THtYYDWS1frwgeF86wX3p8Z_S2ZvEspFc",
+        "secret": "AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7K5wMfO1dw",
+        "secret_hash": "Ucth0C-OcYdc4s8JT_o3Lll7KsfpNlpYmwObmzH89UA"
+      }
+    ],
+    "format": "The seat (K13): the link's secret is 32 bytes; its text is their base64url without padding. The cell is given secret_hash, the SHA-256 of the text (K3, as for a contact token). The room holds seat, the SHA-256 of \"flare engagement seat v1\", a zero byte and the 32 bytes. The external commit's authenticated data is the 32 bytes. In a case, aad is the authenticated data a commit carried; expect is ok when SHA-256(domain || aad) equals seat."
+  }
+}

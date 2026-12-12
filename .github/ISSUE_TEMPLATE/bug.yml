@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in the server, the core, the CLI or Flare Mirror does not do what it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vulnerabilities go through SECURITY.md, not here. Leave out message
+        text, names, tokens and anything else private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands, with their output (`--json` lines help). Redact anything private.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The commit of this repository you ran (`git rev-parse HEAD`).
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system and architecture, and the Rust version if you built it.

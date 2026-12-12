@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://purl.oclc.org/ooxml/wordprocessingml/main" xmlns:r="http://purl.oclc.org/ooxml/officeDocument/relationships" w:conformance="strict">
+<w:body>
+<w:p><w:pPr><w:outlineLvl w:val="0"/></w:pPr><w:r><w:t>Strict heading</w:t></w:r></w:p>
+<w:p><w:r><w:rPr><w:b w:val="true"/></w:rPr><w:t>Strict words</w:t></w:r><w:r><w:t xml:space="preserve"> read by namespace.</w:t></w:r></w:p>
+</w:body>
+</w:document>

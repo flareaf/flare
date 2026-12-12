@@ -1,0 +1,12 @@
+Upstream package: sqlcipher-src 420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2.
+Git commit: LucaCappelletti94/sqlcipher-src@617c0cc9673cadddd1beefda6db47aa732d5a7ab (the registry package's .cargo_vcs_info.json).
+The published crate and pinned Git source have identical inputs:
+  sqlcipher.c  8cd2347d18886fee4651153fabeeeffb7cec008700987dab1c00261febc4220f
+  sqlite3.h    e36eb6ed4de77e56a633866a8f84ed339785662d0cf79cf099f420b638bf28ec
+Non-iOS targets use the upstream sources unchanged. The iOS overlay writes
+only to Cargo's OUT_DIR and keeps POSIX locks and the selected crypto provider.
+This directory is not a copy of upstream: src/lib.rs, Cargo.toml and this
+file are Flare's wrapper, licensed Apache-2.0 like the rest of Flare. The
+SQLCipher, SQLite and libtomcrypt sources it hands to Cargo come from the
+upstream package above at build time and keep their own licences
+(SQLCipher BSD-3-Clause, SQLite public domain, libtomcrypt public domain).

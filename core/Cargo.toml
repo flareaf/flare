@@ -1,0 +1,142 @@
+[workspace]
+members = [".", "ffi"]
+resolver = "3"
+
+# The app's independently built iOS notification extension uses this workspace.
+[patch.crates-io]
+sqlcipher-src = { path = "../third_party/flare-sqlcipher-src" }
+
+# The ThreeSix lints, as in server/Cargo.toml: no unwrap, expect or panic in
+# src/, every must_use honoured, clippy at -D warnings in make check-core.
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[package]
+name = "flare-core"
+version = "0.1.0"
+description = "Flare's client core: keys, MLS groups, the signed cell client and the encrypted local store (ARCHITECTURE.md C1)"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[features]
+test-clock = []
+# The private build's link previews (docs/guidelines/release.md R9). Never a
+# default: the storefront build leaves it off, and the app's shell turns it
+# on only for the private app.
+# It brings only the one preview fetch's TLS, already in the lock through
+# reqwest; none of it is in the baseline graph.
+private-link-previews = ["dep:rustls", "dep:tokio-rustls", "dep:webpki-roots", "tokio/net"]
+# Verified-prefix video playback (docs/guidelines/envelopes.md E12, app.md
+# F8; delivery.md D13). Never a default and never implied by a media-enabled
+# cell: only the shell's own `progressive-video` rehearsal feature turns it
+# on. It adds no dependency.
+progressive-video = []
+
+[[test]]
+name = "history"
+path = "tests/history/suite.rs"
+required-features = ["test-clock"]
+
+[[test]]
+name = "call_timeouts"
+required-features = ["test-clock"]
+
+[[test]]
+name = "chat_references"
+required-features = ["test-clock"]
+
+[[test]]
+name = "docx"
+required-features = ["test-clock"]
+
+[[test]]
+name = "preview_snapshot"
+required-features = ["private-link-previews"]
+
+# Its own workspace beside server/ (roadmap decision 23): X-Wing is turned on
+# in openmls_traits, openmls_libcrux_crypto and openmls_basic_credential, not
+# in openmls, and OpenMLS and hpke-rs are pinned exactly (ARCHITECTURE.md D2).
+[dependencies]
+# The engagement bundle (docs/guidelines/envelopes.md E9), openable by the web
+# lander with WebCrypto; already in the lock through hpke-rs.
+aes-gcm = { version = "=0.10.3", default-features = false, features = ["aes", "alloc"] }
+base64 = "0.22"
+bytes = "1"
+# Blob streams (contracts/blob_stream.json); already in the lock through hpke-rs (decision 40).
+chacha20poly1305 = { version = "=0.10.1", default-features = false, features = ["alloc"] }
+curve25519-dalek = "=4.1.3"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+flare-vrf = { path = "../server/vrf" }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# The DOCX reader's inflate (core/src/document/docx/zip.rs; docs/guidelines/
+# text.md T7): MIT OR Apache-2.0, inflate only, pure Rust through
+# miniz_oxide; the app's lock already resolves this version.
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+# Blob streams (contracts/blob_stream.json); already in the lock through hpke-rs (decision 40).
+hkdf = "=0.12.4"
+hpke-rs = "=0.7.0"
+hpke-rs-libcrux = "=0.7.0"
+# The bounded PDF reader's Flate streams (core/src/document/pdf/reader.rs;
+# docs/guidelines/envelopes.md E10); the app's lock already resolves this
+# version, and it brings no cryptography.
+miniz_oxide = "=0.8.9"
+openmls = "=0.9.2"
+openmls_basic_credential = { version = "=0.6.0", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_libcrux_crypto = { version = "=0.4.0", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_memory_storage = { version = "=0.6.0", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_traits = { version = "=0.6.0", features = ["draft-ietf-mls-pq-ciphersuites"] }
+percent-encoding = "2"
+qrcode = { version = "0.14", default-features = false }
+# The DOCX reader's XML (core/src/document/docx/xml.rs; text.md T7): MIT,
+# streaming, never expands a DTD entity; already in the app's lock. A DOM
+# parser such as roxmltree was rejected: its memory grows with the document.
+quick-xml = { version = "0.42", default-features = false }
+rand = "0.8"
+# The DOCX reader's ZIP container (core/src/document/docx/zip.rs; text.md
+# T7): MIT, no dependencies, reads over `ReaderAt` and never extracts to
+# disk. `zip` was rejected for its AES, bzip2, LZMA, zstd and writer surface
+# and its frequent major versions, and a hand-rolled ZIP reader for its risk.
+rawzip = "=0.5.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "stream"] }
+# The private preview fetch's own TLS client (core/src/previews/fetch.rs;
+# release.md R9): the versions reqwest already locks, ring only.
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+subtle = "=2.6.1"
+tokio = { version = "1.54.1", features = ["fs", "io-util", "rt", "sync", "time", "macros"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring"], optional = true }
+# Receipt cuts land on extended grapheme boundaries (docs/guidelines/text.md T2);
+# the app's lock already resolves this version through Tauri.
+unicode-segmentation = "=1.13.3"
+webpki-roots = { version = "=1.0.12", optional = true }
+zeroize = "1.8"
+
+# SQLCipher for the local store (ARCHITECTURE.md C1; docs/guidelines/envelopes.md
+# E2). On Apple targets it uses CommonCrypto; elsewhere it needs OpenSSL's
+# libcrypto, which Android has no copy of, so Android builds its own.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rusqlite = { version = "0.43.0", features = ["bundled-sqlcipher"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+# Rust 1.91 does not expose File::try_lock on Android; Bionic supports flock.
+libc = "0.2"
+rusqlite = { version = "0.43.0", features = ["bundled-sqlcipher-vendored-openssl"] }
+
+[dev-dependencies]
+# The docx tests time a read by this thread's CPU time (tests/docx/fixture.rs).
+libc = "0.2"
+tempfile = "3"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "process", "net", "test-util"] }
+
+[lints]
+workspace = true

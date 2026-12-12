@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "alpha": "",
+      "expect": "ok",
+      "name": "rfc9381_16",
+      "output": "kM8d87cDzOWeKjW5JdQRFkBoJp17LSnzMBwD3XV4dv9mtx3aSdLeWdA0UEUa8CZ5jo-BzS4zPeXN9PPhQP3Yrg",
+      "proof": "hlcQZpC1UmJFqSsAO7B5zNGpITBHdnH2_AGtFvJvcj8m-KV8yu107hsZC-0fR52XJ9LQ-bAFpuRWo11PsNqrEmihsNsQg22YJqUoynZWeAU",
+      "public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+      "secret_key": "nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A"
+    },
+    {
+      "alpha": "cg",
+      "expect": "ok",
+      "name": "rfc9381_17",
+      "output": "60RAZl04kdZo5-D8r1h_G0vX-_6Z0OsiEczskEljEOteM4IbxhPvuU215bVMcKhIoL70VTpBvvxXZjtWNzpQMQ",
+      "proof": "8xQc04LcQpCdGexREEaeT-rhgwDpTzBFkKvc7Uiu1ZM78IZKYlWLPtfy_qRckqRlMBs7v14-VN3y2TW-O2eSbaPvOSJrvDVb3JhQESyPSwI",
+      "public_key": "PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw",
+      "secret_key": "TM0Imyj_ltqdtsNG7BFOD1uKMZ81q6Yk2oz27U-4pvs"
+    },
+    {
+      "alpha": "r4I",
+      "expect": "ok",
+      "name": "rfc9381_18",
+      "output": "ZFQn5dAMYqI_twNzL6XYkpQJNZQhAeRW7Mp7shfGHEUhGP7BIZICoO3PA4u2NzJBV4vnIXuoWiaH96AxCy3xnw",
+      "proof": "m8D3kRnMVgS_AtI7TK7ecTk87fuxkUNN0BbTAXfMv4CWu0dOU4lcNi2GKO6fnqPA5Sx6XGkbbBjJl5hmVordei1BsAsFCB7Q9Y7l4xs6lw4",
+      "public_key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+      "secret_key": "xaqN9D-fg3vtt0QvMdy3sWbThTUHbwlLhc46LgtEWPc"
+    },
+    {
+      "alpha": "ZmxhcmUga3QgaGFuZGxlIHYyAHNhbQ",
+      "expect": "ok",
+      "name": "flare_handle",
+      "output": "8PD72k58gJ3uP7QqUFIgujXdZSIHr8U0J9lA9Fw3wmR1NtdgcBQ-1riWyBKZueUfg9Dmvy4EwfNpVdzL2MWV5w",
+      "proof": "oC9lru42GZpCs7mV6uyPUst34PCwJDvzHitmGLmfrQQknGvfHrJolEGOH74KeEtQgjRNzYi-V-9frI3ZStypzPydI8GWbElZdtqtQG1-CAw",
+      "public_key": "_RckOFqgx1tk-3jNYC-h2ZH96_drE8WO1wLqyDXp9hg",
+      "secret_key": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk",
+      "slot": "8PD72k58gJ3uP7QqUFIgujXdZSIHr8U0J9lA9Fw3wmQ"
+    },
+    {
+      "alpha": "ZmxhcmUga3QgYWNjb3VudCB2MgABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ",
+      "expect": "ok",
+      "name": "flare_account",
+      "output": "GC6UaNkPMIXdZ6Y2-QXmbEFBBmLtJQqvq0y4tvnSog4COxI2kI2V6gXo5H5rCFzczHHxdpUS6XsmxXJ2AdvHGw",
+      "proof": "bnrtsySiCHa5NyaUbRo6PAu3-NmYqGvhEJkKXyIpAUbbKz51PuzfOBPq6pg_1V658S4AyJjfRVu3GsM-59oaO66oAA3Ml9Pynh7NWIGapQI",
+      "public_key": "_RckOFqgx1tk-3jNYC-h2ZH96_drE8WO1wLqyDXp9hg",
+      "secret_key": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk",
+      "slot": "GC6UaNkPMIXdZ6Y2-QXmbEFBBmLtJQqvq0y4tvnSog4"
+    },
+    {
+      "alpha": "",
+      "expect": "refused",
+      "name": "proof_changed",
+      "proof": "hlcQZpC1UmJFqSsAO7B5zNGpITBHdnH2_AGtFvJvcj8m-KV8yu107hoZC-0fR52XJ9LQ-bAFpuRWo11PsNqrEmihsNsQg22YJqUoynZWeAU",
+      "public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+    },
+    {
+      "alpha": "",
+      "expect": "refused",
+      "name": "s_not_reduced",
+      "proof": "hlcQZpC1UmJFqSsAO7B5zNGpITBHdnH2_AGtFvJvcj8m-KV8yu107hsZC-0fR52XFKbGVstouDwtQFXyjtSKJ2ihsNsQg22YJqUoynZWeBU",
+      "public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+    },
+    {
+      "alpha": "",
+      "expect": "refused",
+      "name": "small_order_identity",
+      "proof": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnEAF9IjmzfaYkDegotwZiAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "public_key": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "alpha": "",
+      "expect": "refused",
+      "name": "small_order_eight",
+      "proof": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACDWIGASryYWmOPqqcRwc0iAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "public_key": "xxdqcD1N2E-6PAt2DRBnDyogU_osOczGTsf9d5KsA3o"
+    },
+    {
+      "alpha": "",
+      "expect": "refused",
+      "name": "gamma_not_canonical",
+      "proof": "7f_______________________________________38m-KV8yu107hsZC-0fR52XJ9LQ-bAFpuRWo11PsNqrEmihsNsQg22YJqUoynZWeAU",
+      "public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+    }
+  ],
+  "format": "ECVRF-EDWARDS25519-SHA512-TAI (RFC 9381 §5, §5.5; docs/guidelines/keys.md K5, K6): suite 0x03, edwards25519, SHA-512, try-and-increment hashing to the curve salted with the public key, nonces as RFC 8032, and validate_key on: a public key of small order is refused. A secret_key is the 32-byte seed of RFC 8032 §5.1.5; a public_key is 32 bytes and must decode as RFC 8032 §5.1.3 says (a y at or above p, or an x of 0 with its sign bit set, is refused); a proof is 80 bytes, Gamma (32) then c (16, little-endian) then s (32, little-endian, refused at or above q); an output (beta) is 64 bytes. alpha is the VRF input: for Flare, \"flare kt handle v2\" and a zero byte then the handle's UTF-8 bytes, or \"flare kt account v2\" and a zero byte then the 32-byte identity key. A leaf's slot is the first 32 bytes of the output. Every byte string is base64url without padding. expect is ok (the proof verifies under public_key for alpha and gives output; with a secret_key, proving alpha gives proof and output) or refused (the public key or the proof is refused). Each refused case is refused by its one check alone: s_not_reduced is Example 16's proof with s + q, which a verifier that reduces s instead of refusing it accepts; small_order_identity and small_order_eight carry proofs (Gamma the identity, s = 1, alpha empty) that verify for those keys when validate_key is skipped. rfc9381_16 to rfc9381_18 are RFC 9381 Appendix B.3's Examples 16 to 18; flare_handle and flare_account use the test key whose seed is 32 bytes of 0x09."
+}

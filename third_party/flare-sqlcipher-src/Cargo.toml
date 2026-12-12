@@ -1,0 +1,12 @@
+# Source overlay for the iOS App Group database (docs/guidelines/app.md F5, envelopes.md E2).
+[package]
+name = "sqlcipher-src"
+version = "420.0.0+sqlcipher-4.20.0-sqlite-3.54.1-libtomcrypt-1.18.2"
+edition = "2024"
+rust-version = "1.91"
+# Flare's own wrapper; the SQLCipher sources it supplies keep their licences.
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+sqlcipher-upstream = { package = "sqlcipher-src", git = "https://github.com/LucaCappelletti94/sqlcipher-src", rev = "617c0cc9673cadddd1beefda6db47aa732d5a7ab" }

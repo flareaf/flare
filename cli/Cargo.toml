@@ -1,0 +1,53 @@
+[workspace]
+members = ["."]
+resolver = "3"
+
+# The ThreeSix lints, as in core/Cargo.toml: no unwrap, expect or panic in
+# src/, every must_use honoured, clippy at -D warnings in make check-cli.
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[package]
+name = "flare-cli"
+version = "0.1.0"
+description = "The flare CLI: a Flare device in a terminal, on flare-core (ARCHITECTURE.md C4)"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "flare"
+path = "src/main.rs"
+
+# Its own workspace beside core/ (ring 3, docs/threesix-lineage.md): the
+# protocol, the store and the cell client all come from flare-core.
+[dependencies]
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive", "env"] }
+flare-core = { path = "../core" }
+hyper = { version = "=1.13.0", features = ["server", "http1"] }
+hyper-util = { version = "=0.1.21", features = ["tokio"] }
+qrcode = { version = "0.14", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54.1", features = ["rt", "sync", "time", "macros", "signal", "io-std", "io-util", "net"] }
+url = "2"
+zeroize = "1.8"
+
+# O_NOFOLLOW and O_NONBLOCK for the --files root (agents.md A11); the same
+# libc the lock already holds through tokio.
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

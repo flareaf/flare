@@ -1,0 +1,44 @@
+# Every pull request: each commit carries its author's Signed-off-by
+# (CONTRIBUTING.md). pull_request_target runs this file and scripts/dco.sh as
+# they are on the base branch, so a pull request, a fork's included, cannot
+# change the check that judges it. The commits are read through the REST
+# API as data, from the event's own base and head SHAs, never the pull
+# request's live head (a push after the event cannot slip past a run that
+# judged older commits); none of its code is checked out or run, and the
+# token can only read.
+name: dco
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dco-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # The base branch's tip (pull_request_target's default ref), never the
+      # pull request's head.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: every commit is signed off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          COUNT: ${{ github.event.pull_request.commits }}
+        run: |
+          set -euo pipefail
+          pages=$(mktemp)
+          gh api --paginate --jq .commits \
+            "repos/$GITHUB_REPOSITORY/compare/$BASE...$HEAD?per_page=100" > "$pages"
+          bash scripts/dco.sh --api "$pages" "$COUNT"

@@ -1,0 +1,31 @@
+# Flare Mirror under systemd (docs/mirror/README.md, docs/guidelines/mirror.md M4, M6).
+# Install: copy to /etc/systemd/system/, then `systemctl daemon-reload` and
+# `systemctl enable --now flare-mirror` once the directory has been linked
+# with `flare link --mirror <name>`.
+[Unit]
+Description=Flare Mirror: a copy of your Flare history on this machine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=flare-mirror
+Group=flare-mirror
+DynamicUser=no
+StateDirectory=flare-mirror
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/local/bin/flare --dir /var/lib/flare-mirror mirror run
+# Exit 0 on SIGTERM (systemctl stop). Exit 3 means this mirror was removed
+# from the account: restarting cannot help, so systemd leaves it stopped.
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=3
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/flare-mirror
+
+[Install]
+WantedBy=multi-user.target

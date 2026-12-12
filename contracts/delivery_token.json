@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "authorization": "Bearer AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "delivery_token_hash": "Zmh6rfhivXdsj8GLjp-OIAiXFIVu4jOzkCpZHQ1fKSU",
+      "expect": "ok",
+      "name": "zeros",
+      "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "authorization": "Bearer AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "delivery_token_hash": "Yw3NKWbEM2aRElRIu7JbT_QSpJxzLbLIq8G4WBvXEN0",
+      "expect": "ok",
+      "name": "counting",
+      "token": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "authorization": "Bearer -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_8",
+      "delivery_token_hash": "og5eY5TNr-kfm4dHh3KYtGKMVlLfRVhY55UFTs3cA3k",
+      "expect": "ok",
+      "name": "url_safe_alphabet",
+      "token": "-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_8"
+    },
+    {
+      "authorization": "Bearer AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "delivery_token_hash": "6oZqdX5MOLq_qBJ8vppAnT4fk6AP8UiP9zX8-Rev_9A",
+      "expect": "refused",
+      "name": "hash_of_the_text",
+      "token": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    },
+    {
+      "authorization": "Bearer AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "delivery_token_hash": "Yw3NKWbEM2aRElRIu7JbT_QSpJxzLbLIq8G4WBvXEN0",
+      "expect": "refused",
+      "name": "padded",
+      "token": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    }
+  ],
+  "format": "Delivery tokens (docs/guidelines/delivery.md D9, D16): a group's delivery token for an epoch is MLS-Exporter(\"flare delivery token\", \"\", 32) of that epoch: the label is those 20 ASCII bytes, the context is empty and the length is 32 bytes. A send or a commit carries it as Authorization: Bearer <token>, the 32 bytes in base64url without padding. The cell is given the token's hash: delivery_token_hash when the group is made, next_delivery_token_hash in the commit that begins the epoch: the SHA-256 of the 32 bytes, in base64url without padding, and not of the base64url text. The next epoch's token is the exporter of the pending commit, and the client merges that commit only when the cell answers 200. In a case, token is the 32 bytes in base64url without padding, authorization is the header a client sends, delivery_token_hash is what the cell is given, and expect is ok when a group made with that hash takes a commit sent with that header, or refused when it is answered 401. The tokens are test bytes, not exporter outputs."
+}

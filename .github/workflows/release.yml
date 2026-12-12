@@ -1,0 +1,256 @@
+# A `v*` tag: the flare CLI for three platforms as tarballs, SHA256SUMS and a
+# build provenance attestation for each tarball, attached to a GitHub
+# release whose notes are the tag's annotated message; and the mirror image
+# ghcr.io/flareaf/flare-mirror for linux/amd64 and linux/arm64, attested by
+# digest. Each tarball and the image carry LICENSE, NOTICE and the
+# THIRD-PARTY-NOTICES scripts/notices.py writes from the locked graph.
+# The tag is validated once before anything publishes. The image's index is
+# pushed by digest with no tag (scripts/registry.sh), attested by that
+# digest, and only then copied byte for byte to its version tag; :latest then
+# follows the highest stable version the registry holds.
+# Keyless: GitHub's OIDC token signs; no secret but the job's token.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUST_VERSION: 1.91.1
+  IMAGE: ghcr.io/flareaf/flare-mirror
+  CARGO_TERM_COLOR: always
+
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      prerelease: ${{ steps.check.outputs.prerelease }}
+    steps:
+      # SemVer that is also a valid OCI tag: no build metadata (`+`).
+      - id: check
+        name: ${{ github.ref_name }} is vMAJOR.MINOR.PATCH[-PRERELEASE]
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          n='(0|[1-9][0-9]*)'
+          id='(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
+          if ! [[ "$TAG" =~ ^v$n\.$n\.$n(-$id(\.$id)*)?$ ]] || [ ${#TAG} -gt 128 ]; then
+            echo "::error::tag $TAG is not vMAJOR.MINOR.PATCH[-PRERELEASE] (SemVer, no build metadata)"
+            exit 1
+          fi
+          case "$TAG" in *-*) echo prerelease=true ;; *) echo prerelease=false ;; esac >> "$GITHUB_OUTPUT"
+
+  cli:
+    needs: tag
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+          - target: aarch64-apple-darwin
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: OpenSSL headers (SQLCipher links libcrypto on Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libssl-dev pkg-config
+      - name: rust ${{ env.RUST_VERSION }}
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --target "${{ matrix.target }}"
+      - name: build
+        working-directory: cli
+        run: cargo build --release --locked --bin flare --target "${{ matrix.target }}"
+      - name: pack flare-${{ github.ref_name }}-${{ matrix.target }}.tar.gz
+        env:
+          NAME: flare-${{ github.ref_name }}-${{ matrix.target }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist "stage/$NAME"
+          cp "cli/target/$TARGET/release/flare" LICENSE NOTICE README.md "stage/$NAME/"
+          python3 scripts/notices.py "$TARGET" "stage/$NAME/THIRD-PARTY-NOTICES"
+          strip "stage/$NAME/flare"
+          tar -C "stage/$NAME" -czf "dist/$NAME.tar.gz" flare LICENSE NOTICE THIRD-PARTY-NOTICES README.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli-${{ matrix.target }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  checksums:
+    needs: [tag, cli]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: cli-*
+          path: dist
+          merge-multiple: true
+      - name: SHA256SUMS
+        working-directory: dist
+        run: sha256sum flare-*.tar.gz > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/flare-*.tar.gz
+      - name: release ${{ github.ref_name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.tag.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          pre=()
+          if [ "$PRERELEASE" = true ]; then pre=(--prerelease); fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Flare $TAG" --notes-from-tag "${pre[@]}" \
+            dist/flare-*.tar.gz dist/SHA256SUMS
+
+  image:
+    needs: tag
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    # Each platform builds natively: cargo under QEMU emulation hangs.
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          provenance: mode=max
+          sbom: true
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=Apache-2.0
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      - name: record the digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: mkdir -p digests && touch "digests/${DIGEST#sha256:}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.runner }}
+          path: digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  image-index:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: digest-*
+          path: digests
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      # The index buildx would push, pushed under its own digest: nothing
+      # can pull it by a tag before the attestation exists.
+      - id: index
+        name: the ${{ env.IMAGE }} index, by digest
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sources=()
+          for d in digests/*; do sources+=("$IMAGE@sha256:$(basename "$d")"); done
+          index=$(docker buildx imagetools create --dry-run "${sources[@]}")
+          printf '%s' "$index" > index.json
+          digest=$(bash scripts/registry.sh push index.json)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.index.outputs.digest }}
+          push-to-registry: true
+    outputs:
+      digest: ${{ steps.index.outputs.digest }}
+
+  # No concurrency group: GitHub keeps one pending run per group and cancels
+  # the one before it, which would drop a release. Each version's tag is its
+  # own (registry.sh tag never moves one), and every stable release then
+  # reconciles :latest with the registry until its read-backs have agreed
+  # for longer than any racing job's stale write can take to land
+  # (registry.sh latest), so releases that race converge on the highest
+  # version published, even when an older one finishes last or is cut off.
+  promote:
+    needs: [tag, image-index]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REGISTRY_USER: ${{ github.actor }}
+      REGISTRY_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ${{ env.IMAGE }}:${{ github.ref_name }}, the attested digest
+        env:
+          TAG: ${{ github.ref_name }}
+          DIGEST: ${{ needs.image-index.outputs.digest }}
+        run: bash scripts/registry.sh tag "$DIGEST" "$TAG"
+      - name: ${{ env.IMAGE }}:latest, the highest stable version published
+        if: needs.tag.outputs.prerelease == 'false'
+        run: bash scripts/registry.sh latest

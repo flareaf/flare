@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Flare Mirror under launchd, as your own user (docs/mirror/README.md).
+  Replace YOU with your macOS user name, copy to ~/Library/LaunchAgents/,
+  then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.flareaf.flare-mirror.plist
+  launchd restarts every failing exit and cannot skip one code, so the
+  removed-exit option below makes a mirror removed from the account exit 0
+  and stay stopped; flare mirror status still exits 3 for it (M6).
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.flareaf.flare-mirror</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/flare</string>
+    <string>--dir</string>
+    <string>/Users/YOU/.flare-mirror</string>
+    <string>mirror</string>
+    <string>run</string>
+    <string>--removed-exit</string>
+    <string>0</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+  <key>Umask</key>
+  <integer>63</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/YOU/Library/Logs/flare-mirror.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOU/Library/Logs/flare-mirror.log</string>
+</dict>
+</plist>

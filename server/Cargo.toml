@@ -1,0 +1,68 @@
+[workspace]
+members = [".", "vrf"]
+resolver = "3"
+
+# The ThreeSix lints (docs/threesix-lineage.md): no unwrap, expect or panic
+# in src/, every must_use honoured, clippy at -D warnings in make check.
+[workspace.lints.rust]
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[package]
+name = "flare-server"
+version = "0.1.0"
+description = "Flare delivery service: device mailboxes of ciphertext (ARCHITECTURE.md)"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+async-trait = "0.1.92"
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "json", "matched-path", "query", "tokio"] }
+base64 = "0.23.1"
+ed25519-dalek = "2"
+flare-vrf = { path = "vrf" }
+jsonwebtoken = { version = "10", features = ["rust_crypto"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream", "json"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rustix = { version = "1.1.6", features = ["fs"] }
+rusty-s3 = { version = "0.12", default-features = false, features = ["rustcrypto"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2.6.1"
+time = { version = "0.3.55", features = ["formatting", "parsing"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync", "fs", "io-util"] }
+tokio-stream = "0.1.19"
+tokio-util = { version = "0.7.20", features = ["io"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+utoipa = "5"
+utoipa-axum = "0.2"
+zeroize = { version = "1", features = ["serde"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+http-body-util = "0.1.5"
+p256 = { version = "0.13", features = ["pem", "pkcs8"] }
+rsa = "0.9"
+tempfile = "3.27.0"
+tokio = { version = "1.54.1", features = ["io-util", "test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+
+# The push tests generate an RSA key at run time (task 16); unoptimised
+# big-number code takes seconds where this takes under one.
+[profile.dev.package.num-bigint-dig]
+opt-level = 3

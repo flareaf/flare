@@ -1,0 +1,20 @@
+# ECVRF-EDWARDS25519-SHA512-TAI (RFC 9381), shared by the server and by
+# core/, which depends on it by path (docs/guidelines/keys.md K5, K6). No
+# random source and no C: proving and verifying are deterministic, and the
+# seed is drawn by whoever owns it.
+[package]
+name = "flare-vrf"
+version = "0.1.0"
+description = "ECVRF-EDWARDS25519-SHA512-TAI (RFC 9381) for Flare's key-transparency log"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "zeroize"] }
+sha2 = "0.10"
+zeroize = "1"
+
+[lints]
+workspace = true

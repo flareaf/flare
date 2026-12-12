@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "expect": "ok",
+      "file_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "name": "empty",
+      "nonce": "oKGio6SlpqeoqaqrrK2urw",
+      "plaintext_length": 0,
+      "stream": "oKGio6SlpqeoqaqrrK2ur67N9dhsrITonvtkrT_1HJ5KJ_oz9OE-Lw",
+      "stream_length": 40,
+      "stream_sha256": "2nK5vBzL387gkXuHF04qh208WTItFQoAVwrqt9j7qPU"
+    },
+    {
+      "expect": "ok",
+      "file_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "name": "one_chunk",
+      "nonce": "oKGio6SlpqeoqaqrrK2urw",
+      "plaintext_length": 100,
+      "stream": "oKGio6SlpqeoqaqrrK2ur67N9dhsrISMob7NQBoa-5fhropPtUu9MhnMPg5mxQHvne1uTf06ZY1X3gmnYqcSCYwD3cMN09lnv2htC5phT-P8UTyqKms05nfvBVlfkWVv6Rrr1Mc358f2hd5ONdTO7ZiKNe9O-ff7918wFsLIbqa87FC-4Cz6ePEw5FceZ0td",
+      "stream_length": 144,
+      "stream_sha256": "TiI7aOihyuHGcHQy-06rkl25gwIIYEUAn_4K7wxHA6s"
+    },
+    {
+      "expect": "ok",
+      "file_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "name": "exactly_64_kib",
+      "nonce": "oKGio6SlpqeoqaqrrK2urw",
+      "plaintext_length": 65536,
+      "stream_length": 67584,
+      "stream_sha256": "HIwFsSXbFuhUqQelAVOjJZy5JsL7_iw6S_1lLaSOfSU"
+    },
+    {
+      "expect": "ok",
+      "file_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "name": "two_chunks",
+      "nonce": "oKGio6SlpqeoqaqrrK2urw",
+      "plaintext_length": 100000,
+      "stream_length": 100352,
+      "stream_sha256": "RperbQtPOjNe9mvKAb193JfPOZgPQrgUIlY39fXhOVc"
+    },
+    {
+      "expect": "ok",
+      "file_key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "name": "three_chunks",
+      "nonce": "oKGio6SlpqeoqaqrrK2urw",
+      "plaintext_length": 150000,
+      "stream_length": 151552,
+      "stream_sha256": "WN2w7wjvVHJSLxpVk_EzFuerxMsxfcr8qL8l_svxwW0"
+    },
+    {
+      "change": "flip:65578",
+      "expect": "refused",
+      "from": "two_chunks",
+      "name": "tampered_chunk"
+    },
+    {
+      "change": "truncate:65568",
+      "expect": "refused",
+      "from": "two_chunks",
+      "name": "truncated"
+    },
+    {
+      "change": "swap:0,1",
+      "expect": "refused",
+      "from": "three_chunks",
+      "name": "reordered"
+    }
+  ],
+  "format": "Blob streams (docs/guidelines/delivery.md D11): a file is encrypted on the device with a file key of 32 random bytes, which travels inside the MLS message with the blob's id; the server never reads this format. A stream is a 16-byte random nonce, then sealed chunks. The payload key is HKDF-SHA256 with ikm the file key, salt the nonce and info the 13 ASCII bytes \"flare blob v1\", 32 bytes long. The plaintext P is the file's length as an 8-byte big-endian unsigned integer, then the file, then zero bytes. P is cut into chunks of 65536 bytes, the last of 1 to 65536 bytes. Chunk i is sealed with ChaCha20-Poly1305 under the payload key, with an empty associated data and the 12-byte nonce i as an 11-byte big-endian integer followed by one flag byte, 0x01 on the last chunk and 0x00 on every other; each sealed chunk is its chunk and a 16-byte tag. The stream's length T is a Padmé length: with n the file's length and c = max(1, ceil((8 + n) / 65536)), T is padme(16 + 8 + n + 16c), and while (T − 16) mod 65552 is between 1 and 16, T is padme(T + 1) (a last chunk of no bytes; no length up to 256 MiB meets it). Then c = ceil((T − 16) / 65552) and P is T − 16 − 16c bytes: the zero bytes fill it. padme(L) is L for L < 2; else with E = floor(log2 L), S = floor(log2 E) + 1 and mask = 2^(E − S) − 1, it is (L + mask) with the low E − S bits cleared. A reader refuses a stream shorter than 16 + 16 + 8 bytes, a chunk that does not open, a stream that ends after a chunk that opened with the flag 0x00, a chunk after one that opened with 0x01, a file length past the end of P, and any byte after the file that is not zero; it can show the file as it decrypts. A preview is a blob of its own, encrypted the same way under a key of its own. In a case, file_key and nonce are base64url without padding; the file is plaintext_length bytes, byte i being i mod 251; stream_length is T, stream_sha256 the SHA-256 of the stream in base64url without padding, and stream the whole stream when it is 4096 bytes or fewer. A case whose expect is refused is the stream of the case named in from, changed as change says: flip:<k> flips every bit of byte k, truncate:<k> keeps the first k bytes, swap:<a>,<b> exchanges sealed chunks a and b.",
+  "progressive_v1": {
+    "cases": [
+      {
+        "chunks": 3,
+        "groups": [
+          {
+            "end": 151552,
+            "sha256": "WN2w7wjvVHJSLxpVk_EzFuerxMsxfcr8qL8l_svxwW0",
+            "start": 0
+          }
+        ],
+        "name": "one_group",
+        "plaintext_length": 150000,
+        "progressive_v1": "WN2w7wjvVHJSLxpVk_EzFuerxMsxfcr8qL8l_svxwW0",
+        "stream_length": 151552
+      },
+      {
+        "chunks": 17,
+        "groups": [
+          {
+            "end": 1048848,
+            "sha256": "QevwXLv_02CmmCtYXLrO0gqBiEwxAD9PuCTXnNFuy-M",
+            "start": 0
+          },
+          {
+            "end": 1081344,
+            "sha256": "BBH1M0J6tlzIvbNqqlO7gAGY-tVq2y_E_b6_YBXADwo",
+            "start": 1048848
+          }
+        ],
+        "name": "sixteen_chunks_then_a_short_last",
+        "plaintext_length": 1050000,
+        "progressive_v1": "QevwXLv_02CmmCtYXLrO0gqBiEwxAD9PuCTXnNFuy-MEEfUzQnq2XMi9s2qqU7uAAZj61WrbL8T9vr9gFcAPCg",
+        "stream_length": 1081344
+      },
+      {
+        "chunks": 34,
+        "groups": [
+          {
+            "end": 1048848,
+            "sha256": "Hr4XLMuFU3LBKucVIje8HCFAWIKbAum0CHbipQI10do",
+            "start": 0
+          },
+          {
+            "end": 2097680,
+            "sha256": "yIZtmFq3eNExpQSQrSlMjbdroMXZBxupn_mbqkLUVVM",
+            "start": 1048848
+          },
+          {
+            "end": 2228224,
+            "sha256": "I0g5-6QQsnAmIUPyGEr50YY8sA4TwxxrDqb4vP2Dvvs",
+            "start": 2097680
+          }
+        ],
+        "name": "three_groups",
+        "plaintext_length": 2200000,
+        "progressive_v1": "Hr4XLMuFU3LBKucVIje8HCFAWIKbAum0CHbipQI10drIhm2YWrd40TGlBJCtKUyNt2ugxdkHG6mf-ZuqQtRVUyNIOfukELJwJiFD8hhK-dGGPLAOE8Mcaw6m-Lz9g777",
+        "stream_length": 2228224
+      }
+    ],
+    "format": "Progressive commitments (docs/guidelines/envelopes.md E12): an optional progressive_v1 field of a video/mp4 pointer, inside MLS beside the stream's key, digest and size; the server never sees it. It commits to the stream exactly as written, in groups of 16 sealed chunks: group 0 is bytes 0 to min(T, 16 + 16 × 65552) and so holds the 16-byte nonce; group j > 0 is bytes 16 + j × 16 × 65552 to min(T, 16 + (j + 1) × 16 × 65552), end excluded. There are ceil(c / 16) groups for c sealed chunks, never an empty one. The field is the SHA-256 of each group's bytes, concatenated in order, as base64url without padding: 32 × ceil(c / 16) bytes. A reader that does not know the field ignores it and checks the whole stream as before. A reader that uses it refuses a field of any other length for the pointer's T, or past a 100 MiB stream, and plays from it only once a group's hash matches and every chunk in it opens; a mismatch is a tampered stream, never a reason to drop back. In a case, the file is plaintext_length bytes, byte i being i mod 251, under the file_key and nonce of the stream cases; groups lists each group's bytes as start and end, end excluded, with its sha256 in base64url without padding."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "expect": "ok",
+      "name": "ok",
+      "secret_hash": "iU41LR2MwQwwPfj9RaWe6XswhBvb9gtH-jF8f6TJWFk",
+      "selector": "invite",
+      "token": "invite@cell.test/BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+    },
+    {
+      "expect": "ok",
+      "name": "secret_with_a_slash",
+      "secret_hash": "wUzdwDP2S53qgOpnXPKAoBXmclFgkKViZ4EVPcaP6hE",
+      "selector": "slashed",
+      "token": "slashed@cell.test/a/b"
+    },
+    {
+      "expect": "refused",
+      "name": "hash_of_the_decoded_secret",
+      "secret_hash": "-EnWcyX6zwQXe8ZjstxUQFGDHFie9YHUEvLrpEg053w",
+      "selector": "decoded",
+      "token": "decoded@cell.test/BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU"
+    },
+    {
+      "expect": "refused",
+      "name": "another_cells_host",
+      "secret_hash": "K7gNU3sdo-OL0wNhqoVWhr3g6s1xYv72ol_pe_Unols",
+      "selector": "elsewhere",
+      "token": "elsewhere@other.test/secret"
+    },
+    {
+      "expect": "refused",
+      "name": "no_host",
+      "secret_hash": "K7gNU3sdo-OL0wNhqoVWhr3g6s1xYv72ol_pe_Unols",
+      "selector": "bare",
+      "token": "bare/secret"
+    }
+  ],
+  "format": "Contact tokens (docs/guidelines/keys.md K3, K4): a token is <selector>@<host>/<secret>, sent as Authorization: Bearer <token>. The selector is 1 to 64 of A-Z a-z 0-9 _ and -, the host is the cell the token was registered on, and the secret is everything after the first slash. At registration the cell is given secret_hash: the SHA-256, in base64url without padding, of the secret's bytes exactly as they stand in the token. In a case, a cell with the host cell.test has selector registered with secret_hash, and expect is ok when token then claims key packages, or refused when it is answered 401."
+}

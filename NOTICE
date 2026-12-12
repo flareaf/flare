@@ -1,0 +1,11 @@
+Flare
+Copyright 2026 Rhino Apps, LLC
+
+Flare depends on third-party software under its own licences, among
+them SQLCipher and SQLite (through rusqlite) and OpenMLS. The Cargo.lock
+files name every dependency and its version, and each crate's metadata
+names its licence. third_party/flare-sqlcipher-src is Flare's own
+Apache-2.0 wrapper, not a copy of SQLCipher: it fetches the pinned upstream
+SQLCipher sources at build time, which keep their BSD-style licence, and
+its PROVENANCE file says which. Binary releases and the mirror image carry
+THIRD-PARTY-NOTICES, the licence text of every dependency compiled in.
